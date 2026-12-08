@@ -1,0 +1,14 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+const [,, url, out, w, h, scheme='light'] = process.argv;
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: +w, height: +h }, colorScheme: scheme, deviceScaleFactor: 1 });
+const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type()==='error') errs.push(m.text()); });
+await p.goto(url, { waitUntil: 'networkidle' });
+await p.waitForTimeout(4000);
+await p.evaluate(() => document.querySelector('#atlas').scrollIntoView());
+await p.waitForTimeout(2500);
+await p.evaluate(() => window.scrollTo(0,0));
+await p.waitForTimeout(1500);
+await p.screenshot({ path: out, fullPage: true });
+console.log(errs);
+await b.close();

@@ -1,0 +1,240 @@
+// Anatomy atlas content. Kept general and conservative: what each structure does,
+// how Pilates loads it, and the joints and connective tissue it supports.
+export const REGIONS = [
+  { id: 'core', name: 'Core' },
+  { id: 'back', name: 'Back & shoulders' },
+  { id: 'hips', name: 'Hips & legs' },
+  { id: 'arms', name: 'Arms & neck' },
+  { id: 'bones', name: 'Skeleton' },
+  { id: 'tissue', name: 'Connective tissue' },
+];
+
+export const ITEMS = {
+  rectus: {
+    region: 'core', name: 'Rectus abdominis', also: 'The long front abdominal wall',
+    does: 'Flexes the trunk and controls the distance between ribs and pelvis. It works with the obliques to keep the lower back from over-arching.',
+    pilates: 'Pilates trains it through slow, articulated flexion: curling one vertebra at a time instead of pulling with the neck, then holding that curve while the limbs move.',
+    moves: ['The Hundred', 'Roll Up', 'Short Spine (Reformer)', 'Roll Down bar (Tower)'],
+    joints: 'Lumbar spine and the linea alba. Controlled flexion builds strength without compressing the low back.',
+  },
+  obliques: {
+    region: 'core', name: 'Obliques', also: 'External and internal obliques',
+    does: 'Rotate and side-bend the trunk, and cinch the waist on an exhale. They help the trunk resist twisting forces.',
+    pilates: 'Rotation is always paired with stability: the pelvis stays still while the ribcage turns, so the obliques work through a precise, controlled range.',
+    moves: ['Criss Cross', 'Short Box: Twist & Side Over', 'Mermaid', 'Saw'],
+    joints: 'Thoracic and lumbar spine, ribcage. Strong obliques help share load across the spine during turning and lifting.',
+  },
+  tva: {
+    region: 'core', name: 'Transversus abdominis', also: 'The deepest abdominal layer',
+    does: 'Wraps the waist horizontally like a corset and raises pressure inside the abdomen to stiffen the trunk. Early studies found it switching on just before the arms and legs move; newer research shows the timing depends on the task, and that it works as a team with the other trunk muscles rather than alone.',
+    pilates: 'In classical Pilates the band of muscle between the ribs and hips is called the "powerhouse", and the transversus sits at its heart. Lateral breathing and a gentle scoop of the lower belly, in and up, teach it to engage and stay on while you move.',
+    moves: ['Lateral breathing', 'Footwork with neutral pelvis', 'Stomach Massage', 'Long Stretch'],
+    joints: 'Connects into the thoracolumbar fascia at the back, so it tensions the whole lower back like a belt.',
+  },
+  diaphragm: {
+    region: 'core', name: 'Diaphragm', also: 'Primary muscle of breathing',
+    does: 'Domes under the ribs and descends on each inhale. It is the roof of the core cylinder, with the pelvic floor as its base.',
+    pilates: 'Every exercise is set to the breath. Exhaling into effort and inhaling to lengthen coordinates the diaphragm with the deep abdominals and pelvic floor.',
+    moves: ['The Hundred', 'Lateral breathing', 'Chest Expansion', 'Swan'],
+    joints: 'Attaches to the base of the sternum, the inside of the lower six ribs and, through its two crura, the upper lumbar vertebrae, so breathing patterns directly affect rib and spinal mobility.',
+  },
+  pelvicfloor: {
+    region: 'core', name: 'Pelvic floor', also: 'Levator ani and coccygeus',
+    does: 'A hammock between pubic bone and tailbone that supports the pelvic organs and works in rhythm with the diaphragm.',
+    pilates: 'Gentle lift on the exhale, full release on the inhale. Learning both directions matters as much as strength, especially through pregnancy, postpartum and menopause.',
+    moves: ['Bridging', 'Footwork', 'Frogs (feet in straps)', 'Pelvic curl'],
+    joints: 'Sacroiliac joints and pubic symphysis. A responsive pelvic floor helps stabilize the pelvic ring.',
+  },
+  spinal: {
+    region: 'back', name: 'Spinal stabilizers', also: 'Erector spinae and multifidus',
+    does: 'Extend and hold the spine upright. The short multifidus fibers steady the spine segment by segment; the long erectors move the spine as a whole.',
+    pilates: 'Extension work done long rather than crunched, with the abdominals supporting from the front, so the spine lengthens as it lifts.',
+    moves: ['Swan', 'Swimming', 'Pulling Straps (Long Box)', 'Double Leg Kick'],
+    joints: 'Facet joints of each vertebra and the supraspinous ligament. Segment-by-segment control is a hallmark of Pilates articulation.',
+  },
+  glutes: {
+    region: 'hips', name: 'Gluteals', also: 'Gluteus maximus and medius',
+    does: 'Extend and stabilize the hip. Gluteus medius keeps the pelvis level when standing on one leg; maximus drives every step, stair and squat.',
+    pilates: 'Spring resistance through a long range, with the pelvis steady, trains the glutes to work without the low back taking over.',
+    moves: ['Bridging', 'Side Kick series', 'Scooter', 'Leg springs (Tower)'],
+    joints: 'Hip joint and sacroiliac joint. Gluteus maximus also tensions the IT band and thoracolumbar fascia.',
+  },
+  hipflexors: {
+    region: 'hips', name: 'Hip flexors', also: 'Psoas and iliacus (iliopsoas)',
+    does: 'Lift the thigh, and the psoas may help steady the lumbar spine. Often tight from sitting.',
+    pilates: 'Pilates both stretches and strengthens them: lunges and kneeling work open the front of the hip, while leg circles teach the hip to move without the pelvis rocking.',
+    moves: ['Leg circles (feet in straps)', 'Single Leg Stretch', 'Knee Stretches', 'Eve\'s Lunge'],
+    joints: 'Lumbar spine and hip joint; passes under the inguinal ligament.',
+  },
+  quads: {
+    region: 'hips', name: 'Quadriceps', also: 'Rectus femoris and the vasti',
+    does: 'Straighten the knee and, through rectus femoris, help flex the hip. The four work together to guide the kneecap along its groove.',
+    pilates: 'Footwork on the Reformer loads the legs in alignment, heel to hip, with control on the way back in as well as the push out.',
+    moves: ['Footwork', 'Jumpboard', 'Knee Stretches', 'Thigh Stretch'],
+    joints: 'Knee joint and patellar ligament. Balanced quadriceps support the kneecap\'s path.',
+  },
+  hamstrings: {
+    region: 'hips', name: 'Hamstrings', also: 'Biceps femoris, semitendinosus, semimembranosus',
+    does: 'Bend the knee and extend the hip. They balance the quadriceps around the knee.',
+    pilates: 'Trained long: the springs assist and resist as the leg lowers, building strength and flexibility in the same movement.',
+    moves: ['Feet in straps', 'Bridging on the Reformer', 'Tendon Stretch', 'Single Straight Leg Stretch'],
+    joints: 'Knee and hip joints, sacrotuberous ligament. Lengthened strength helps protect the back of the knee.',
+  },
+  adductors: {
+    region: 'hips', name: 'Adductors', also: 'Inner thigh',
+    does: 'Draw the legs together and help stabilize the pelvis from below, often working alongside the pelvic floor.',
+    pilates: 'Pilates stance (heels together, light squeeze) switches them on in nearly every leg exercise, and side splits train them eccentrically.',
+    moves: ['Side Splits', 'Frogs', 'Footwork in Pilates V', 'Magic circle squeeze'],
+    joints: 'Pubic symphysis and hip joint.',
+  },
+  lowerleg: {
+    region: 'hips', name: 'Calves & shins', also: 'Gastrocnemius, soleus, tibialis anterior',
+    does: 'Point and flex the foot, push off with every step, and keep the ankle stable on uneven ground.',
+    pilates: 'Slow heel raises and lowers on the footbar train the full ankle range, and articulating the foot connects the calves to the arch.',
+    moves: ['Footwork: Tendon Stretch & Prances', 'Running', 'Foot corrector work'],
+    joints: 'Ankle joint and Achilles tendon.',
+  },
+  lats: {
+    region: 'back', name: 'Latissimus dorsi', also: 'The broad back muscle',
+    does: 'Pull the arms down and back, and connect the arm through the thoracolumbar fascia to the opposite hip.',
+    pilates: 'Pressing the arms down against springs while the trunk stays still trains the lats as stabilizers, not only movers.',
+    moves: ['Arms supine (Reformer)', 'Push Through (Tower)', 'Rowing', 'Long Back Stretch'],
+    joints: 'Shoulder joint and thoracolumbar fascia.',
+  },
+  traps: {
+    region: 'back', name: 'Trapezius', also: 'Upper, middle and lower fibers',
+    does: 'Positions the shoulder blades. The upper fibers lift them and often overwork; the middle fibers draw them back, and the lower fibers draw them down and help them rotate upward as the arm lifts overhead.',
+    pilates: 'I cue a quiet, wide shoulder girdle: blades settled on the back without hiking up or being forced down, so the lower and middle trapezius share the work and the neck stays free.',
+    moves: ['Chest Expansion', 'Rowing series', 'Swan', 'Pulling Straps'],
+    joints: 'Shoulder girdle, acromioclavicular joint, cervical spine.',
+  },
+  scapular: {
+    region: 'back', name: 'Scapular stabilizers', also: 'Serratus anterior and rhomboids',
+    does: 'Hold the shoulder blades flat to the ribcage and steer them as the arms lift, the foundation of strong, pain-free shoulders.',
+    pilates: 'Plank and quadruped work on moving springs demands constant, quiet control of the shoulder blades.',
+    moves: ['Long Stretch', 'Elephant', 'Kneeling arms', 'Cat Stretch (Tower)'],
+    joints: 'Scapulothoracic joint and ribcage.',
+  },
+  rotatorcuff: {
+    region: 'back', name: 'Rotator cuff', also: 'Supraspinatus, infraspinatus and partners',
+    does: 'Keep the head of the arm bone centered in its shallow socket through every reach.',
+    pilates: 'Light spring loads and precise arm circles strengthen the cuff without strain.',
+    moves: ['Arm circles in straps', 'Hug a tree', 'Salute', 'Side arm series'],
+    joints: 'Glenohumeral joint and its capsule.',
+  },
+  pecs: {
+    region: 'arms', name: 'Pectorals', also: 'Pectoralis major',
+    does: 'Bring the arms forward and across the body. When the chest muscles are tight, they can pull the shoulders forward.',
+    pilates: 'Opened by chest expansion and extension, and strengthened in a balanced way through pressing and hugging movements.',
+    moves: ['Hug a tree', 'Push-ups', 'Chest Expansion', 'Long Stretch'],
+    joints: 'Shoulder joint, sternum and clavicle.',
+  },
+  delts: {
+    region: 'arms', name: 'Deltoids', also: 'Front, side and rear fibers',
+    does: 'Raise the arm forward, out to the side and back. They rely on the rotator cuff underneath to keep the joint centered.',
+    pilates: 'Arm work with straps trains all three heads through a full, controlled arc.',
+    moves: ['Arms kneeling series', 'Salute', 'Rowing', 'Side Bend'],
+    joints: 'Shoulder joint and acromion.',
+  },
+  arms: {
+    region: 'arms', name: 'Arms', also: 'Biceps, triceps and forearms',
+    does: 'Bend and straighten the elbow and grip, carrying the load that the shoulder girdle stabilizes.',
+    pilates: 'Straps, bars and springs build arm strength with the trunk held still, so the arms work from a stable center.',
+    moves: ['Biceps & triceps in straps', 'Push Through', 'Rowing', 'Push-ups'],
+    joints: 'Elbow and wrist.',
+  },
+  neck: {
+    region: 'arms', name: 'Neck', also: 'Sternocleidomastoid and deep neck flexors',
+    does: 'Turn and nod the head and hold it balanced over the spine.',
+    pilates: 'Head-lift work teaches a gentle chin nod and support from the abdominals so the neck does not strain.',
+    moves: ['Chest lift', 'The Hundred (head up or down)', 'Swan'],
+    joints: 'Cervical spine.',
+  },
+  // bones
+  skull: { region: 'bones', name: 'Skull', also: 'Cranium and jaw', does: 'Sits on top of the spine; its weight is why head position matters so much for the neck.', pilates: 'Alignment work keeps the head stacked over the ribcage rather than drifting forward.', moves: ['Spine Stretch Forward', 'Standing roll down'], joints: 'Atlanto-occipital joint.' },
+  spine: { region: 'bones', name: 'Spine', also: '24 vertebrae, sacrum and coccyx', does: 'Gentle S-curves absorb load; each segment can bend, extend, rotate and side-bend a little.', pilates: 'Pilates moves the spine in flexion, extension, rotation and side-bending every session, articulating one vertebra at a time, which is the method\'s signature.', moves: ['Roll Up', 'Cat Stretch', 'Swan', 'Saw'], joints: 'Intervertebral discs, facet joints, spinal ligaments.' },
+  ribs: { region: 'bones', name: 'Ribcage', also: '12 pairs of ribs and the sternum', does: 'Protects heart and lungs and moves with every breath.', pilates: 'Lateral breathing expands the ribs sideways and back, and the cue "ribs soft" keeps them from flaring.', moves: ['Breathing', 'Mermaid', 'Chest Expansion'], joints: 'Costovertebral and costosternal joints.' },
+  shoulder: { region: 'bones', name: 'Shoulder girdle', also: 'Clavicles and scapulae', does: 'A floating frame that the arms hang from, held in place almost entirely by muscle.', pilates: 'Shoulder stability is trained before shoulder strength.', moves: ['Elephant', 'Long Stretch', 'Arm series'], joints: 'Sternoclavicular, acromioclavicular and scapulothoracic joints.' },
+  arm: { region: 'bones', name: 'Arm & hand', also: 'Humerus, radius, ulna', does: 'Long levers that magnify force at the shoulder.', pilates: 'Straight-arm work uses that leverage to challenge the trunk.', moves: ['Push Through', 'Rowing'], joints: 'Shoulder, elbow and wrist.' },
+  pelvis: { region: 'bones', name: 'Pelvis', also: 'Ilium, ischium, pubis', does: 'The keystone between spine and legs; its tilt sets the curve of the lower back.', pilates: 'Finding neutral pelvis, and a gentle posterior tilt when an exercise calls for it, is among the first things taught.', moves: ['Pelvic curl', 'Footwork', 'Leg circles'], joints: 'Sacroiliac joints, hip joints, pubic symphysis.' },
+  leg: { region: 'bones', name: 'Leg & foot', also: 'Femur, tibia, fibula, foot', does: 'Carries body weight from hip to floor through stacked joints.', pilates: 'Alignment of hip, knee, second toe is cued in every leg exercise.', moves: ['Footwork', 'Jumpboard', 'Standing work'], joints: 'Hip, knee, ankle and the arches of the foot.' },
+  // connective tissue
+  lineaalba: { region: 'tissue', name: 'Linea alba', also: 'Central abdominal seam', does: 'The tendon line where both sides of the abdominal wall meet.', pilates: 'Can widen after pregnancy (diastasis). Deep abdominal work with careful progression is commonly recommended; check with your provider.', moves: ['Lateral breathing', 'Modified Hundred', 'Pelvic curl'], joints: 'Anchors the rectus abdominis and obliques.' },
+  tlfascia: { region: 'tissue', name: 'Thoracolumbar fascia', also: 'Lower-back connective sheet', does: 'A diamond of fascia that links lats, glutes and deep abdominals into one supportive system.', pilates: 'Cross-body patterns (arm with opposite leg) load it the way walking does.', moves: ['Swimming', 'Quadruped arm and leg reach'], joints: 'Lumbar spine and sacrum.' },
+  itband: { region: 'tissue', name: 'Iliotibial band', also: 'IT band', does: 'A thick strip down the outer thigh that stabilizes the knee and hip.', pilates: 'Side-lying work strengthens the muscles that tension it.', moves: ['Side Kick series', 'Side splits'], joints: 'Hip and lateral knee.' },
+  knee: { region: 'tissue', name: 'Knee ligaments', also: 'Patellar ligament, MCL and LCL', does: 'Hold the knee together side to side and transmit the quadriceps\' pull.', pilates: 'Closed-chain footwork strengthens the muscles around the knee in safe alignment.', moves: ['Footwork', 'Jumpboard'], joints: 'Knee joint.' },
+  achilles: { region: 'tissue', name: 'Achilles tendon', also: 'Calf tendon', does: 'The thickest and strongest tendon in the body, joining the gastrocnemius and soleus to the heel bone.', pilates: 'Slow lowering of the heels under the footbar loads it gradually.', moves: ['Tendon Stretch footwork', 'Prances'], joints: 'Ankle joint.' },
+  pelvicligs: { region: 'tissue', name: 'Pelvic ligaments', also: 'Inguinal, sacrotuberous and sacroiliac', does: 'Bind the pelvic ring together and anchor the abdominal wall.', pilates: 'Symmetrical, well-aligned leg work keeps load even across both sides of the pelvis.', moves: ['Bridging', 'Leg circles'], joints: 'Sacroiliac joints and pubic symphysis.' },
+  spinalligs: { region: 'tissue', name: 'Spinal ligaments', also: 'Supraspinous ligament and its partners', does: 'Run the length of the spine and limit how far each segment can bend.', pilates: 'Articulation exercises move each segment through a comfortable range.', moves: ['Roll Up', 'Roll Over', 'Swan'], joints: 'Every vertebra from neck to sacrum.' },
+};
+
+export const BONE_IDS = ['skull', 'spine', 'ribs', 'shoulder', 'arm', 'pelvis', 'leg'];
+export const TISSUE_IDS = ['lineaalba', 'tlfascia', 'itband', 'knee', 'achilles', 'pelvicligs', 'spinalligs'];
+export const CORE_IDS = ['rectus', 'obliques', 'tva', 'diaphragm', 'pelvicfloor', 'spinal'];
+
+// "What Pilates does that most workouts don't": each lens lights up what we train
+// (red) and, when compared, what a typical gym routine leans on (blue).
+// Written in Ayelet's voice. General guidance, no invented statistics.
+export const LENSES = [
+  {
+    id: 'deepcore', color: '#d8222a', view: 'front', name: 'Deep core',
+    pilates: ['tva', 'pelvicfloor', 'diaphragm', 'spinal'],
+    gym: ['rectus', 'obliques'],
+    title: 'The core you can\'t see in a mirror',
+    pilatesText: 'I start every class with the inner unit: the transversus that wraps your waist, the pelvic floor underneath, the diaphragm on top and the small muscles along your spine. When they switch on together, your back has a natural corset before you lift anything.',
+    gymText: 'Crunches and sit-ups mostly work the "six pack" on the surface. That\'s useful, but on its own it leaves the deeper layers that brace your spine under-trained.',
+    life: 'A strong inner core is what keeps you lifting groceries, grandkids and suitcases without your back complaining.',
+  },
+  {
+    id: 'spine', color: '#b8141f', view: 'back', name: 'Spine & posture',
+    pilates: ['spinal', 'spine', 'spinalligs', 'scapular', 'traps', 'neck'],
+    gym: ['pecs', 'delts', 'arms'],
+    title: 'A spine that moves in every direction',
+    pilatesText: 'We roll down one vertebra at a time, twist, side-bend and extend in every session. Moving each segment keeps your spine supple and teaches you to stack your head over your ribs and your ribs over your pelvis.',
+    gymText: 'Most weight training keeps the spine braced and still, and many routines lean on the chest and arms more than the upper back.',
+    life: 'Posture is something you practice. Standing tall at 80 starts with how you move your spine now.',
+  },
+  {
+    id: 'stabilizers', color: '#e8202e', view: 'back', name: 'Stabilizers',
+    pilates: ['rotatorcuff', 'scapular', 'glutes', 'adductors', 'knee', 'pelvicligs'],
+    gym: ['quads', 'pecs', 'lats'],
+    title: 'Small muscles that protect your joints',
+    pilatesText: 'Springs make you control the way back as well as the way out, so the little muscles around your shoulders, hips and knees have to hold everything in line. That\'s where joint stability comes from.',
+    gymText: 'Machines and big lifts tend to favor the large movers. The stabilizers often get skipped until something starts to hurt.',
+    life: 'Stable shoulders, hips and knees are what let you keep doing the things you love without injury.',
+  },
+  {
+    id: 'mobility', color: '#c4282f', view: 'side', name: 'Long, strong muscles',
+    pilates: ['hamstrings', 'hipflexors', 'adductors', 'lowerleg', 'itband', 'achilles'],
+    gym: ['quads', 'arms'],
+    title: 'Strength through your whole range',
+    pilatesText: 'On the Reformer and Tower you\'re strengthening a muscle while it lengthens, against the pull of a spring. You build strength and flexibility at the same time, so you get strong without getting stiff.',
+    gymText: 'Many routines work a muscle through a short range and leave stretching for the end, if there\'s time.',
+    life: 'Mobility is what lets you get down to the floor and back up again easily. It\'s one of the best things to protect as we age.',
+  },
+  {
+    id: 'breath', color: '#a3121c', view: 'front', name: 'Breath',
+    pilates: ['diaphragm', 'obliques', 'tva', 'pelvicfloor', 'ribs'],
+    gym: [],
+    title: 'Every movement starts with a breath',
+    pilatesText: 'I teach lateral breathing: your ribs widen to the sides and back as you inhale, and your deep abdominals draw in as you exhale. Breath sets the rhythm of every exercise, and slow, steady breathing can help calm your nervous system too.',
+    gymText: 'In most workouts breathing is an afterthought, or something you hold to get through a hard rep.',
+    life: 'Good breathing supports your posture, your pelvic floor and your mood, every single day.',
+  },
+  {
+    id: 'balance', color: '#d8222a', view: 'front', name: 'Balance & bones',
+    pilates: ['leg', 'pelvis', 'glutes', 'lowerleg', 'adductors', 'spine'],
+    gym: ['pecs', 'arms'],
+    title: 'Balance, bones and staying steady on your feet',
+    pilatesText: 'Standing and single-leg work trains the reflexes that keep you upright, and reviews of clinical trials show Pilates improves balance in older adults. For bone density, heavy strength training has the strongest evidence, so I love it when my members lift too. Pilates adds the balance and alignment that keep you safe doing it.',
+    gymText: 'Seated machines take balance out of the equation, so the systems that keep you steady don\'t get trained. Free-weight lifting is great for your bones, though.',
+    life: 'Balance and strong bones are the foundation of an independent life. Balance training cuts falls in older people by about a quarter, and that\'s the part of Pilates I\'m proudest to teach.',
+  },
+];
+
+export const WHY = [
+  { k: 'Low impact, high intensity', t: 'Springs give you real resistance without pounding your joints, so you can keep training hard for decades.' },
+  { k: 'Whole body, every class', t: 'Core, spine, hips, shoulders, feet and breath, all in one hour, all working together.' },
+  { k: 'Mind and body', t: 'You have to pay attention to move this precisely. My members tell me it\'s the hour their mind finally gets quiet.' },
+  { k: 'For every body and every age', t: 'I adjust every exercise to you, whether you\'re 25 and training for a marathon or 75 and keeping your independence.' },
+];

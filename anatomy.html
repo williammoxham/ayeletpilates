@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilates, under the skin · Ayelet Pilates</title>
+<link rel="icon" type="image/png" href="./logo-128.png">
+<link rel="apple-touch-icon" href="./logo-180.png">
+<meta name="theme-color" content="#0c1a33">
+<meta name="description" content="See what Pilates does for your body: an interactive 3D figure from Ayelet Pilates in Aptos showing the deep core, spine, stabilizers and more.">
+</head>
+<body class="atlas-page">
+<header class="top solid" id="top-bar">
+  <a class="brand" href="./index.html" aria-label="Ayelet Pilates home"><img src="./logo-128.png" alt="" width="42" height="42"><span>Ayelet Pilates</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="./index.html#class">Classes</a>
+    <a href="./index.html#studio">Come inside</a>
+    <a href="./index.html#ayelet">Ayelet</a>
+    <a href="./anatomy.html" aria-current="page">The body</a>
+    <a href="./aptos.html">Visit Aptos</a>
+    <a href="./index.html#training">Teacher training</a>
+  </nav>
+  <a class="btn btn-red" href="https://momence.com/u/ayelet-pilates-lx81r3">Book a class</a>
+</header>
+<main>
+<section class="atlas" id="atlas" aria-labelledby="atlas-title">
+    <div class="swoosh-layer" aria-hidden="true" data-swooshes data-palette="redwood" data-accent="red" data-opacity="0.05"></div>
+    <div class="atlas-head">
+      <div>
+        <p class="eyebrow">Ayelet's map of the body</p>
+        <h1 id="atlas-title">Understand <em>your body.</em></h1>
+      </div>
+      <div class="atlas-explain">
+        <p>I made this map of the body so you can see for yourself what Pilates works on, compared with a regular workout. It's a 3D drawing of the muscles, bones and connective tissue inside you. Choose a lens to see what Pilates strengthens.</p>
+        <p><span class="key key-p"></span><strong>Red</strong> marks the stabilizer and deep core muscles Pilates works on: the small muscles that protect your spine and joints.</p>
+        <p><span class="key key-g"></span><strong>Blue</strong> marks what weightlifting and typical strength training focus on: the big surface muscles. Those workouts often skip the stabilizers.</p>
+        <p class="hint">Drag to turn the figure, pinch to zoom, and tap any muscle to learn more.</p>
+      </div>
+    </div>
+    <div class="atlas-grid">
+      <div class="atlas-stage-wrap">
+        <div class="stage" id="atlas-stage" aria-label="Interactive 3D figure. Use the controls beside it to explore."></div>
+        <span class="wm" aria-hidden="true"></span>
+        <div class="tip" id="tip" hidden></div>
+        <div class="views" role="group" aria-label="Camera">
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="side">Side</button>
+          <button type="button" data-view="back">Back</button>
+        </div>
+        <svg class="notes-lines" id="notes-lines" aria-hidden="true"></svg>
+        <div class="notes" id="notes" aria-hidden="true"></div>
+        <p class="fig" id="fig"></p>
+        <div class="legend" id="legend" hidden><span class="lg-p">Red: stabilizers Pilates works</span><span class="lg-g">Blue: what weightlifting focuses on</span></div>
+        <p class="loading" id="loading">Building the figure…</p>
+      </div>
+      <aside class="atlas-panel">
+        <div class="modes" role="tablist" aria-label="View">
+          <button type="button" role="tab" id="mode-why" aria-selected="true" aria-controls="panel-why">Why Pilates</button>
+          <button type="button" role="tab" id="mode-explore" aria-selected="false" aria-controls="panel-explore">Explore the body</button>
+        </div>
+        <div id="panel-why" role="tabpanel" aria-labelledby="mode-why" class="panel">
+          <p class="panel-intro">Pick a lens. Red is what Pilates works; blue is what weightlifting focuses on.</p>
+          <div class="lenses" id="lenses"></div>
+          <label class="compare"><input type="checkbox" id="compare" checked> <span>Show what weightlifting works (blue)</span></label>
+          <article class="lens-info" id="lens-info" aria-live="polite"></article>
+        </div>
+        <div id="panel-explore" role="tabpanel" aria-labelledby="mode-explore" class="panel" hidden>
+          <fieldset class="layers">
+            <legend>Layers</legend>
+            <label><input type="checkbox" id="L-skin" data-layer="skin" checked> Body outline</label>
+            <label><input type="checkbox" id="L-superficial" data-layer="superficial" checked> Outer muscles</label>
+            <label><input type="checkbox" id="L-deep" data-layer="deep" checked> Deep muscles</label>
+            <label><input type="checkbox" id="L-bone" data-layer="bone" checked> Skeleton</label>
+            <label><input type="checkbox" id="L-ligament" data-layer="ligament"> Ligaments &amp; fascia</label>
+          </fieldset>
+          <div class="regions" role="tablist" aria-label="Regions" id="regions"></div>
+          <div class="chips" id="chips"></div>
+          <article class="info" id="info" aria-live="polite"></article>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <div class="squiggle" aria-hidden="true"></div>
+  <section class="why-life" aria-labelledby="why-title">
+    <div class="swoosh-layer" aria-hidden="true" data-swooshes data-palette="navy" data-accent="red" data-opacity="0.045"></div>
+    <div class="why-wrap">
+      <p class="eyebrow">Why I teach it</p>
+      <h2 id="why-title">A practice <em>for life.</em></h2>
+      <p class="why-lead">I fell in love with Pilates because it makes you strong in the ways that matter as the years go by: a supple spine, a deep core, steady balance, easy breath and joints that feel good. It's the work that keeps you doing everything else.</p>
+      <div class="why-grid" id="why-grid"></div>
+      <div class="evidence" aria-labelledby="ev-title">
+        <h3 id="ev-title">Keep lifting. <em>Add Pilates.</em></h3>
+        <p class="ev-lead">Working out is good for you, and I'd never tell you to stop. Pilates is what I'd add, because it trains the deep core, the spine and the balance that a typical gym routine leaves out. Here's what the research says.</p>
+        <ol class="ev-list">
+          <li><strong>Strength training is linked to a longer life.</strong> Across large studies, 30 to 60 minutes a week of muscle-strengthening work went with a 10 to 20% lower risk of dying from any cause. <a href="https://pubmed.ncbi.nlm.nih.gov/35228201/">BJSM, 2022</a></li>
+          <li><strong>Balance training prevents falls.</strong> Exercise programs built on balance and functional movement cut the rate of falls in older people by about 24%. <a href="https://pubmed.ncbi.nlm.nih.gov/30703272/">Cochrane review, 2019</a></li>
+          <li><strong>Pilates improves balance.</strong> Reviews of randomized trials find Pilates improves balance in older adults. Whether Pilates on its own cuts falls hasn't been proven yet. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10706653/">Systematic review, 2023</a></li>
+        </ol>
+        <p class="ev-end">No study shows Pilates beats lifting for longevity. The research points to doing both, and that's what I teach.</p>
+      </div>
+      <div class="why-cta"><a class="btn btn-red" href="https://momence.com/u/ayelet-pilates-lx81r3">Book your first class</a><a class="btn btn-ghost" href="./index.html#visit">Come say hello</a></div>
+      <p class="atlas-note">A teaching model, not a medical reference. If you have an injury or you're pregnant, talk to me and your healthcare provider before class.</p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="./logo-512.png" alt="Ayelet Pilates badge: Aptos, CA, Hearts and Core" width="112" height="112">
+      <nav aria-label="Footer">
+        <a href="./index.html#class">Classes</a><a href="./index.html#studio">Come inside</a><a href="./index.html#ayelet">Ayelet</a><a href="./anatomy.html">The body</a><a href="./aptos.html">Visit Aptos</a><a href="./index.html#training">Teacher training</a>
+      </nav>
+      <address>Deer Park Shopping Center<br>783 Rio Del Mar Blvd, Suite 53<br>Aptos, CA 95003<br><a href="tel:+18312759595">(831) 275-9595</a><br><a href="mailto:info@ayeletpilates.com">info@ayeletpilates.com</a></address>
+    </div>
+    <span class="swoosh-rule" aria-hidden="true"></span>
+    <p class="foot-word" aria-hidden="true">Hearts <em>&amp;</em> Core</p>
+    <small>Ayelet Pilates, Aptos, California</small>
+  </div>
+</footer>
+<script type="module" src="./src/atlas-page.js"></script>
+</body>
+</html>

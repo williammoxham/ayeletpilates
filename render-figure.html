@@ -1,0 +1,42 @@
+<!doctype html><html><head><style>
+body{margin:0;background:#0e1f3d}
+#s{position:relative;width:1140px;height:1600px;overflow:hidden;
+background:radial-gradient(90% 70% at 50% 45%,#f6eedb 0%,#efe4cb 55%,#dcc8a0 100%)}
+#s::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+#s::after{content:'';position:absolute;inset:22px;border:1.5px solid rgba(90,55,25,.3)}
+canvas{position:relative}
+.n{position:absolute;font:italic 500 30px 'Bodoni Moda Variable',Didot,Georgia,serif;color:#4a2f1c;white-space:nowrap}
+.fig{position:absolute;left:56px;bottom:46px;font:italic 500 38px 'Bodoni Moda Variable',Didot,Georgia,serif;color:#4a2f1c}
+.fig span{color:#c8201f;margin-left:10px}
+svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(74,47,28,.75);stroke-width:1.6}
+svg circle{fill:#c8201f;stroke:none}
+</style></head><body><div id="s"><svg id="l"></svg><p class="fig">Fig. I <span>The deep core</span></p></div>
+<script type="module">
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import { Viewer } from './src/viewer.js';
+import { ITEMS } from './src/data.js';
+const q = new URLSearchParams(location.search);
+const host = document.getElementById('s');
+const v = new Viewer(host, { mode: 'still' });
+await v.init();
+v.controls.enableDamping = false;
+const ids = (q.get('lens') || 'tva,diaphragm,pelvicfloor,spinal').split(',');
+v.lens(ids, (q.get('gym') || '').split(',').filter(Boolean));
+const az = +(q.get('az') || 18) * Math.PI / 180, d = v.baseDist * +(q.get('z') || 1);
+const ty = v.baseTarget.y + +(q.get('dy') || 0);
+v.controls.target.set(0, ty, 0);
+v.camera.position.set(Math.sin(az) * d, ty + 0.05, Math.cos(az) * d);
+v.controls.update();
+setTimeout(() => {
+  let svg = '', last = 0;
+  const pts = ids.map((id) => ({ id, p: v.project(id) })).sort((a, b) => a.p.y - b.p.y);
+  for (const o of pts) {
+    const y = Math.max(o.p.y, last + 64); last = y;
+    const el = document.createElement('p'); el.className = 'n'; el.textContent = ITEMS[o.id].name; host.appendChild(el);
+    const x = 1140 - 60 - el.offsetWidth; el.style.left = x + 'px'; el.style.top = (y - 34) + 'px'; el.style.margin = 0;
+    svg += `<path d="M${x - 14} ${y - 12} C ${(x + o.p.x) / 2} ${y - 12}, ${(x + o.p.x) / 2} ${o.p.y}, ${o.p.x} ${o.p.y}"/><circle cx="${o.p.x}" cy="${o.p.y}" r="5"/>`;
+  }
+  document.getElementById('l').innerHTML = svg;
+  window.ready = true;
+}, 600);
+</script></body></html>

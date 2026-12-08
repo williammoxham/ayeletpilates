@@ -1,0 +1,160 @@
+/* VOICE   bold, confident, warm: a studio with a red front door and redwood walls
+   IDEA    the logo badge is a window: scroll through it into the studio, then follow the class
+   PICTURE real studio photography and class video, revealed through the badge's circle
+   COLOUR  deep navy and blues in bokashi fades, bone, the door red as the only accent
+   ART     Diebenkorn (Ocean Park colour planes), Hiroshige/Hokusai bokashi ombre, Hockney water lines, da Vinci for the body
+   TYPE    Bodoni Moda (high-contrast, like the monogram) + Inter Tight for big Apple-scale statements
+   LAYOUT  pinned full-screen scenes on laptop; the same order stacked and swipeable on phone */
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+@import '@fontsource-variable/inter-tight/index.css';
+
+:root {
+  color-scheme: light dark;
+  --navy: #0c1a33;
+  --navy2: #13284a;
+  --bone: #efe4cb;
+  /* the front-door red and the blues: nothing else */
+  --red: #e8202e;
+  --red-dk: #b8141f;
+  --rose: #cc1622; --rose-lt: #ff4f55;
+  --blue: #2f6fae; --blue-dk: #173a66; --mist: #a9c8da;
+  --redwood: var(--blue);
+  --peach: var(--mist);
+  --sky: #6a9acc;
+  --slate-lt: #a9c8da;
+  --bg: light-dark(#efe4cb, #0a1528);
+  --bg2: light-dark(#e6d8b9, #0f1d36);
+  --ink: light-dark(#0c1a33, #efe4cb);
+  --soft: light-dark(#4f5a6c, #a9b5c5);
+  --rule: light-dark(#d9cfc0, #24365a);
+  /* names the anatomy page uses */
+  --bay: var(--navy); --bay2: var(--navy2); --on-bay: #efe4cb; --on-bay-soft: #a9b5c5; --coral: #e0735f;
+  --serif: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
+  --sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 80px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0 0 .4em; font-weight: 400; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 60ch; }
+.serif { font-family: var(--serif); }
+.display { font-family: var(--serif); font-weight: 500; font-variation-settings: 'opsz' 96; line-height: .95; letter-spacing: -0.025em; }
+.mega { font-family: var(--sans); font-weight: 650; letter-spacing: -0.045em; line-height: .98; }
+.eyebrow { font: 600 15px/1.2 var(--sans); color: var(--red); margin-bottom: 18px; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: max(5vw, 18px); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; font: 600 16px/1 var(--sans); text-decoration: none; white-space: nowrap; transition: transform .4s var(--ease), background .3s, color .3s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-red { background: var(--red); color: var(--parch); }
+.btn-red:hover { background: var(--red-dk); }
+.btn-bone { background: var(--bone); color: var(--navy); }
+.btn-ghost { border: 1.5px solid currentColor; }
+.btn-ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.btn .arr { transition: transform .4s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* header */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 14px max(4vw, 18px); color: var(--parch); transition: background .4s, padding .4s, color .4s, transform .5s var(--ease); }
+.top.solid { background: color-mix(in srgb, var(--navy) 90%, transparent); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); padding-block: 10px; }
+.top.hide { transform: translateY(-100%); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { width: 42px; height: 42px; transition: transform .8s var(--ease); }
+.brand:hover img { transform: rotate(-20deg) scale(1.06); }
+.brand span { font: 500 22px/1 var(--serif); letter-spacing: -0.01em; }
+.nav { display: flex; gap: 28px; margin-left: auto; font: 500 15px var(--sans); }
+.nav a { text-decoration: none; position: relative; padding: 8px 0; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1.5px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
+.top .btn { min-height: 42px; padding: 0 20px; font-size: 15px; }
+@media (max-width: 1000px) { .nav { display: none; } .top .btn { margin-left: auto; } }
+
+/* footer */
+.foot { background: var(--navy); color: var(--parch); padding: clamp(64px, 8vw, 120px) 0 36px; overflow: hidden; }
+.foot-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px 56px; align-items: start; }
+.foot-top img { width: 112px; height: 112px; }
+.foot nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 48px; font-size: 16px; }
+.foot nav a { text-decoration: none; opacity: .85; }
+.foot nav a:hover { opacity: 1; color: var(--peach); }
+.foot address { font-style: normal; color: #b9c3d2; font-size: 15.5px; line-height: 1.6; text-align: right; }
+.foot address a { color: var(--parch); }
+.foot-word { font: 500 clamp(48px, 12.6vw, 200px)/.8 var(--serif); font-variation-settings: 'opsz' 96; letter-spacing: -0.04em; margin: clamp(48px, 7vw, 96px) 0 0; white-space: nowrap; color: var(--parch); }
+.foot-word em { color: var(--red); font-style: italic; }
+.foot small { display: block; margin-top: 28px; color: #8d99ad; font-size: 13.5px; }
+@media (max-width: 760px) { .foot-top { grid-template-columns: minmax(0, 1fr); } .foot address { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* accents: red italic Bodoni inside headlines, hairline details, film grain */
+h1 em, h2 em, h3 em { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--red); letter-spacing: -0.01em; font-variation-settings: 'opsz' 28; }
+/* the red italics read better a touch brighter and sturdier on navy */
+:where(.intro, .class-film, .body-band, .visit, .foot) em { --red: var(--rose-lt); }
+:where(.statement-band, .gallery, .ayelet, .training) em { --red: var(--rose); }
+.eyebrow { display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ''; width: 32px; height: 1.5px; background: currentColor; }
+.top.solid { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--red) 45%, transparent); }
+body::after { content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .06; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* cursor: a red point with a trailing ring (mouse only) */
+.cur, .cur-ring { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; translate: -50% -50%; }
+.cur { width: 8px; height: 8px; background: var(--red); }
+.cur-ring { width: 38px; height: 38px; border: 1.5px solid color-mix(in srgb, var(--red) 70%, transparent); transition: width .35s var(--ease), height .35s var(--ease), background .35s, border-color .35s; }
+.cur-ring.big { width: 72px; height: 72px; background: color-mix(in srgb, var(--red) 12%, transparent); border-color: var(--red); }
+@media (hover: none), (pointer: coarse) { .cur, .cur-ring { display: none; } }
+
+/* swoosh pattern (from the logo) */
+.swoosh-layer { max-width: none !important; margin: 0 !important; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.has-swooshes { position: relative; isolation: isolate; }
+.has-swooshes > :not(.swoosh-layer) { position: relative; z-index: 1; }
+.swoosh { position: absolute; display: block; aspect-ratio: 306 / 332; background: var(--c); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; translate: -50% -50%; }
+/* section divider: the swoosh starts small in the middle and draws a line out both ways */
+.squiggle { height: clamp(64px, 7vw, 96px); background: var(--navy); color: var(--parch); display: flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); padding: 0 clamp(20px, 5vw, 72px); overflow: hidden; }
+.squiggle.light { background: var(--bone); color: var(--navy); }
+.sq-line { flex: 1; height: 1.5px; background: currentColor; opacity: .38; }
+.sq-line.l { transform-origin: 100% 50%; }
+.sq-line.r { transform-origin: 0 50%; }
+.sq-mark { flex: none; width: clamp(56px, 5.6vw, 78px); aspect-ratio: 416 / 109; background: var(--red); -webkit-mask: url('./swoosh-h.png') center / contain no-repeat; mask: url('./swoosh-h.png') center / contain no-repeat; }
+.swoosh-depth { position: absolute; inset: 0; will-change: transform; }
+/* the swoosh turned on its side, as a divider wherever a little slash is needed */
+.eyebrow::before { width: 40px; height: 11px; background: currentColor; -webkit-mask: url('./swoosh-h.png') center / contain no-repeat; mask: url('./swoosh-h.png') center / contain no-repeat; }
+.swoosh-rule { display: block; width: 84px; height: 22px; margin: 0 0 28px; background: var(--red); -webkit-mask: url('./swoosh-h.png') center / contain no-repeat; mask: url('./swoosh-h.png') center / contain no-repeat; }
+.sp-w { display: inline-block; white-space: nowrap; }
+.sp-c { display: inline-block; will-change: transform; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* no widows, ever (src/widows.js covers browsers without text-wrap: pretty) */
+p, li, dd, figcaption, label, h4, blockquote { text-wrap: pretty; }
+h1, h2, h3, .display { text-wrap: balance; }
+
+/* one frame for every photo and video: da Vinci parchment, square corners, a faint inked
+   rule inside the mat, the same shadow everywhere. (html prefix so it wins over page CSS.) */
+:root { --parch: #efe4cb; --parch-soft: #d8ccb1; --paper: #efe4cb; --mat: 10px; --frame-shadow: 0 34px 70px -36px rgba(6, 14, 32, .55), 0 2px 6px rgba(6, 14, 32, .14); }
+html :is(.phone, .d-card, .community-img, .body-fig, .aptos-plate, .ayelet-portrait, .ap-sticky .ap-photo, .place-photo, .map-wrap) {
+  background: var(--paper); padding: var(--mat); border-radius: 0; box-shadow: var(--frame-shadow);
+  outline: 1px solid rgba(74, 47, 28, .28); outline-offset: calc(var(--mat) / -2); rotate: 0deg;
+}
+html :is(.phone video, .d-card img, .community-img img, .aptos-plate img, .ayelet-portrait img, .place-photo img) { border-radius: 0; display: block; }
+html .phone { height: 100%; }
+html .d-card img { height: 100%; }
+html .community-img { transform: none; overflow: hidden; }
+html .community-img img { height: 100%; }
+html .ayelet-portrait { padding-bottom: 0; }
+html .ayelet-portrait figcaption { color: #4a2f1c; }
+html .body-fig .body-live { inset: var(--mat); }
+html .place-photo { margin-bottom: 22px; }
+html .map-wrap .map-note { background: none; padding: 8px 6px 2px; }
+html .aptos-plate:hover { transform: scale(1.02); }
+
+/* Ayelet's mark, watermarking the drawings of the body: monochrome sepia ink, bottom right */
+.wm { position: absolute; z-index: 3; right: 18px; bottom: 18px; width: 84px; aspect-ratio: 320 / 331; background: #4a2f1c; opacity: .3; pointer-events: none; mix-blend-mode: multiply;
+  -webkit-mask: url('./watermark.png') center / contain no-repeat; mask: url('./watermark.png') center / contain no-repeat; }
+html .body-fig .wm { width: clamp(52px, 14%, 70px); right: calc(var(--mat) + 14px); bottom: calc(var(--mat) + 40px); }
+@media (max-width: 600px) { html .body-fig .wm { bottom: calc(var(--mat) + 14px); } .atlas-stage-wrap .wm { width: 60px; } }

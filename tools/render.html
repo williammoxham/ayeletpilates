@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><body style="margin:0;overflow:hidden">
+<script type="module">
+import * as THREE from 'three';
+import { buildStudio } from './studio-scene.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1600, H = +q.get('h') || 1000;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = +(q.get('exp') || 1.0); r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const { scene } = buildStudio(r);
+const cam = new THREE.PerspectiveCamera(+q.get('fov') || 32, W / H, 0.05, 50);
+const p = q.get('cam').split(',').map(Number), t = q.get('look').split(',').map(Number);
+cam.position.set(...p); cam.lookAt(...t);
+const focus = +q.get('focus') || 0;
+if (focus) {
+  const c = new EffectComposer(r); c.addPass(new RenderPass(scene, cam));
+  c.addPass(new BokehPass(scene, cam, { focus, aperture: +(q.get('ap') || 0.004), maxblur: 0.012 }));
+  c.addPass(new OutputPass()); c.render(); c.render();
+} else { r.render(scene, cam); r.render(scene, cam); }
+window.ready = true;
+</script></body></html>
